@@ -1,0 +1,14 @@
+spring:
+  webflux:
+    base-path: /app
+server:
+  port: 8080
+#  servlet:
+#    context-path: /app
+
+management:
+  endpoints:
+    web:
+      base-path: /
+    path-mapping:
+      health: healthcheck
