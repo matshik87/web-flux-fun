@@ -6,6 +6,10 @@ server:
 #  servlet:
 #    context-path: /app
 
+logging:
+  level:
+    org:
+      reflux: DEBUG
 management:
   endpoints:
     web:
