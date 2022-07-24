@@ -5,9 +5,12 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.context.ApplicationContext;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseCookie;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.util.function.Tuple2;
@@ -61,9 +64,16 @@ public class IndexController {
 
     @ResponseStatus(HttpStatus.OK)
     @GetMapping(value = "/debug", produces = {MediaType.APPLICATION_STREAM_JSON_VALUE})
-    Flux<Pair<String, String>> debug() {
+    Flux<Pair<String, String>> debug(ServerWebExchange exchange) {
         log.debug("Responding with beans Flux");
-
+        var agent = exchange.getRequest().getHeaders().get("user-agent");
+        var requestId = exchange.getRequest().getId();
+        log.debug("Request: {} invoked by agents: {}", requestId, agent);
+        if (!CollectionUtils.isEmpty(agent) && agent.stream().anyMatch(a -> a.startsWith("curl"))) {
+            ResponseCookie devCookie = ResponseCookie.from("Invoking.Environment.Cookie", "dev")
+                    .maxAge(Duration.ofMinutes(5)).build();
+            exchange.getResponse().addCookie(devCookie);
+        }
         Stream<Pair<String, String>> beans = Arrays.stream(applicationContext.getBeanDefinitionNames())
                 .map(beanName -> Pair.of(beanName, applicationContext.getBean(beanName).getClass().getSimpleName()));
         return Flux.fromStream(beans).zipWith(Flux.interval(Duration.parse("PT1s"))).map(Tuple2::getT1);
