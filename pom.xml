@@ -127,5 +127,6 @@
     </build>
     <modules>
         <module>try1</module>
+        <module>try2</module>
     </modules>
 </project>
