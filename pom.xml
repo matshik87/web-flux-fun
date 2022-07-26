@@ -27,6 +27,7 @@
         <jackson.version>2.13.2</jackson.version>
         <mongodb.driver.version>3.12.8</mongodb.driver.version>
         <mongodb.reactive-driver.version>4.2.1</mongodb.reactive-driver.version>
+        <javax.validation.version>2.0.1.Final</javax.validation.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -39,6 +40,11 @@
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${slf4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>javax.validation</groupId>
+                <artifactId>validation-api</artifactId>
+                <version>${javax.validation.version}</version>
             </dependency>
             <!--<dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
@@ -65,16 +71,16 @@
                 <artifactId>jackson-module-parameter-names</artifactId>
                 <version>${jackson.version}</version>
             </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>org.mongodb</groupId>-->
-<!--                <artifactId>mongodb-driver</artifactId>-->
-<!--                <version>${mongodb.driver.version}</version>-->
-<!--            </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>org.mongodb</groupId>-->
-<!--                <artifactId>mongodb-driver-reactivestreams</artifactId>-->
-<!--                <version>${mongodb.reactive-driver.version}</version>-->
-<!--            </dependency>-->
+            <!--            <dependency>-->
+            <!--                <groupId>org.mongodb</groupId>-->
+            <!--                <artifactId>mongodb-driver</artifactId>-->
+            <!--                <version>${mongodb.driver.version}</version>-->
+            <!--            </dependency>-->
+            <!--            <dependency>-->
+            <!--                <groupId>org.mongodb</groupId>-->
+            <!--                <artifactId>mongodb-driver-reactivestreams</artifactId>-->
+            <!--                <version>${mongodb.reactive-driver.version}</version>-->
+            <!--            </dependency>-->
         </dependencies>
     </dependencyManagement>
     <build>

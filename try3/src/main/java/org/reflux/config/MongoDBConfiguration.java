@@ -15,29 +15,5 @@ import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
 
 @EnableMongoRepositories
 @Configuration
-public class MongoDBConfiguration /*extends AbstractReactiveMongoConfiguration */{
-    /*@Autowired
-    MongoDbProperties mongoDbProperties;
-
-    @Override
-    public com.mongodb.reactivestreams.client.MongoClient reactiveMongoClient() {
-        MongoCredential credential = MongoCredential.createCredential(mongoDbProperties.getUsername(), mongoDbProperties.getDatabase(), mongoDbProperties.getPassword());
-        MongoClientSettings clientSettings = MongoClientSettings.builder()
-                .credential(credential)
-                .applyConnectionString(new ConnectionString(mongoDbProperties.getConnectionString()))
-                .build();
-        MongoClient mongoClient = MongoClients.create(clientSettings);
-        mongoClient.
-        return mongoClient;
-    }
-
-    @Override
-    protected String getDatabaseName() {
-        return mongoDbProperties.getDatabase();
-    }
-
-    @Bean
-    ObjectMapper objectMapper() {
-        return Jackson2ObjectMapperBuilder.json().build();
-    }*/
+public class MongoDBConfiguration {
 }
