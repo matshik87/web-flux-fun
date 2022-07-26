@@ -38,11 +38,17 @@ Time: 11:47
             </form>
             <script th:inline="javascript">
                 /*<![CDATA[*/
-                $(document).ready(function() {
+                $( window ).on( "load", function() {
                     $('#bookSearchResults').hide();
+                    renderBooks.start();
+                    renderNews.start();
+                });
+                $( window ).on( "onbeforeunload", function() {
+                    renderBooks.stop();
+                    renderNews.start();
                 });
 
-                function renderBooks(books) {
+                function renderSearchResults(books) {
                     var content = '';
                     var baseDetailUrl = /*[[@{/book/detail/}]]*/ '/book/detail';
                     var baseAddCartUrl = /*[[@{/cart/add/}]]*/ '/cart/add';
@@ -55,7 +61,11 @@ Time: 11:47
                         content += '<td><a href="'+ baseAddCartUrl +books[i].id+'">' + addToCart + '</a></td></tr>';
                     }
                     $('#bookSearchResults tbody').html(content);
-                    $('#bookSearchResults').show();
+                    if(content !== '') {
+                        $('#bookSearchResults').show();
+                    } else {
+                        $('#bookSearchResults').hide();
+                    }
                 }
 
                 $('#bookSearchForm').submit(function(evt){
@@ -70,9 +80,40 @@ Time: 11:47
                         dataType: 'json',
                         contentType: 'application/json',
                         data: JSON.stringify(json),
-                        success: function(responseData) { renderBooks(responseData);}
+                        success: function(responseData) { renderSearchResults(responseData);}
                     });
                 });
+
+                var renderBooks = {
+                    source: new EventSource([[@{|/book/new|}]]) ,
+                    start: function () {
+                        this.source.addEventListener("newBooks_message", function (event) {
+                            console.log(event);
+                            $("#newBooks").html(event.data);
+                        });
+                        this.source.onerror = function () {
+                            this.close();
+                        };
+                    },
+                    stop: function() {
+                        this.source.close();
+                    }
+                };
+                var renderNews = {
+                    source: new EventSource([[@{|/tech/news|}]]) ,
+                    start: function () {
+                        this.source.addEventListener("techNews_message", function (event) {
+                            console.log(event);
+                            $("#techNews").html(event.data);
+                        });
+                        this.source.onerror = function () {
+                            this.close();
+                        };
+                    },
+                    stop: function() {
+                        this.source.close();
+                    }
+                };
                 /*]]>*/
             </script>
             <table id="bookSearchResults">
@@ -94,6 +135,38 @@ Time: 11:47
                     </tr>
                 </th:block>
                 </tbody>
+            </table>
+            <table class="ext_box">
+                <tr><td>
+                    <div class="int_box">
+                        <div class="title">
+                            <span class="title_icon"><img th:src="@{/static/images/release.ico}" alt="" title="" /></span>
+                            <th:block th:text="#{main.title.newbooks}">New Books</th:block>
+                        </div>
+                        <div id="newBooks">
+                            <table th:each="book : ${newBooks}" class="releases_table">
+                                <tr>
+                                    <td th:text="${book.year} + ', ' + ${book.title} + ', by ' +  ${book.author}"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </td></tr>
+                <tr><td>
+                <div class="int_box">
+                    <div class="title">
+                        <span class="title_icon"><img th:src="@{/static/images/news.ico}" alt="" title="" /></span>
+                        <th:block th:text="#{main.title.news}">Tech News</th:block>
+                    </div>
+                    <div id="techNews">
+                        <table th:each="article : ${techNews}" class="releases_table">
+                            <tr>
+                                <td th:text="${article}"></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                </td></tr>
             </table>
         </div>
 

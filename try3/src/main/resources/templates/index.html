@@ -15,9 +15,33 @@ Time: 11:47
     <div class="center_content">
         <div class="left_content" id="left_content" th:fragment="~{template/layout :: left_content}" >
             <p>Welcome to the Book Store(in debug mode)</p>
+            <script type="text/javascript" th:inline="javascript">
+                /*<![CDATA[*/
+                var renderBeans = {
+                    source: new EventSource([[@{|/beans|}]]) ,
+                    start: function () {
+                        renderBeans.source.addEventListener("message", function (event) {
+                            console.log(event);
+                            $("#beans").append('<li>'+ event.data +'</li>')
+                        });
+                        renderBeans.source.onerror = function () {
+                            this.close();
+                        };
+                    },
+                    stop: function() {
+                        this.source.close();
+                    }
+                };
+                $( window ).on( "load", function() {
+                    renderBeans.start();
+                });
+                $( window ).on( "onbeforeunload", function() {
+                    renderBeans.stop();
+                });
+                /*]]>*/
+            </script>
             <div class="scrollable">
-                <ul th:each="bean : ${beans}">
-                    <li th:text="${bean}"> </li>
+                <ul id="beans">
                 </ul>
             </div>
         </div>

@@ -184,6 +184,13 @@ width:170px;
 float:left;
 padding:10px 0 0 0;
 }
+div.int_box{
+    width:300px;
+    float:left;
+    color:#734633;
+    font-size:15px;
+    margin:10px 0 10px 0;
+}
 
 /*--------feat_prod_box-----------*/
 .feat_prod_box{
@@ -497,6 +504,10 @@ line-height:20px;
 width:440px;
 border:1px #CCCCCC solid;
 text-align:center;
+}
+.releases_table{
+    width:500px;
+    text-align:left;
 }
 tr.cart_title{
 background-color:#DFDFDF;

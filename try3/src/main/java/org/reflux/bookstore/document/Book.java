@@ -1,12 +1,6 @@
 package org.reflux.bookstore.document;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -22,6 +16,12 @@ import java.math.BigDecimal;
 @Builder
 @Document("books")
 public class Book implements Serializable {
+    public static class Category {
+        public static final String SPRING = "Spring";
+        public static final String JAVA = "Java";
+        public static final String WEB = "Web";
+    }
+
     @Id
     private String id;
     private String title;
