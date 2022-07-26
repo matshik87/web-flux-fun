@@ -1,26 +1,22 @@
 package org.reflux.controller;
 
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.context.ApplicationContext;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseCookie;
-import org.springframework.util.CollectionUtils;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ServerWebExchange;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.thymeleaf.spring5.context.webflux.IReactiveDataDriverContextVariable;
+import org.thymeleaf.spring5.context.webflux.ReactiveDataDriverContextVariable;
 import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
-import reactor.util.function.Tuple2;
 
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
 @Slf4j
-@RestController
+@Controller
 public class IndexController {
     private final ApplicationContext applicationContext;
 
@@ -28,54 +24,24 @@ public class IndexController {
         this.applicationContext = applicationContext;
     }
 
-    @ResponseStatus(HttpStatus.OK)
-    @GetMapping(produces = {MediaType.TEXT_EVENT_STREAM_VALUE})
-    Mono<String> worksResponse() {
+    @GetMapping(path = {"/", "index.htm"})
+    String index(final Model model) {
         log.debug("Responding with string");
-        return Mono.just("It works!");
+        Flux<String> flux = getBeansFlux().delayElements(Duration.ofMillis(200));
+        IReactiveDataDriverContextVariable dataDriver = new ReactiveDataDriverContextVariable(flux, 10);
+        model.addAttribute("beans", dataDriver);
+        return "index";
     }
 
-    @ResponseStatus(HttpStatus.OK)
-    @GetMapping(value = "/concat", produces = {MediaType.TEXT_EVENT_STREAM_VALUE})
-    Flux<String> concat() {
-        log.debug("Responding with concat Flux");
-        Flux<String> first = Flux.just("X", "Y");
-        Flux<String> second = Flux.just("Z", "T");
-        return first.concatWith(second);
+    @ResponseBody
+    @GetMapping(value = "/beans", produces = {MediaType.TEXT_EVENT_STREAM_VALUE})
+    Flux<String> getBeanNames() {
+        return getBeansFlux().delayElements(Duration.ofMillis(200));
     }
 
-    @ResponseStatus(HttpStatus.OK)
-    @GetMapping(value = "/merge", produces = {MediaType.TEXT_EVENT_STREAM_VALUE})
-    Flux<String> merge() {
-        log.debug("Responding with merge Flux");
-        Flux<String> first = Flux.just("X", "Y");
-        Flux<String> second = Flux.just("Z", "T");
-        return first.mergeWith(second);
-    }
-
-    @ResponseStatus(HttpStatus.OK)
-    @GetMapping(value = "/zip", produces = {MediaType.TEXT_EVENT_STREAM_VALUE})
-    Flux<String> zipWith() {
-        log.debug("Responding with zip Flux");
-        Flux<String> first = Flux.just("X", "Y");
-        Flux<String> second = Flux.just("Z", "T");
-        return first.mergeWith(second).zipWith(Flux.just(1L, 2L)).map(Tuple2::getT1);
-    }
-
-    @ResponseStatus(HttpStatus.OK)
-    @GetMapping(value = "/debug", produces = {MediaType.APPLICATION_STREAM_JSON_VALUE})
-    Flux<Pair<String, String>> debug(ServerWebExchange exchange) {
-        log.debug("Responding with beans Flux");
-        var agent = exchange.getRequest().getHeaders().get("user-agent");
-        var requestId = exchange.getRequest().getId();
-        log.debug("Request: {} invoked by agents: {}", requestId, agent);
-        if (!CollectionUtils.isEmpty(agent) && agent.stream().anyMatch(a -> a.startsWith("curl"))) {
-            ResponseCookie devCookie = ResponseCookie.from("Invoking.Environment.Cookie", "dev")
-                    .maxAge(Duration.ofMinutes(5)).build();
-            exchange.getResponse().addCookie(devCookie);
-        }
-        Stream<Pair<String, String>> beans = Arrays.stream(applicationContext.getBeanDefinitionNames())
-                .map(beanName -> Pair.of(beanName, applicationContext.getBean(beanName).getClass().getSimpleName()));
-        return Flux.fromStream(beans).zipWith(Flux.interval(Duration.parse("PT1s"))).map(Tuple2::getT1);
+    private Flux<String> getBeansFlux() {
+        log.debug("Building a flux with bean names");
+        Stream<String> beanStream = Arrays.stream(applicationContext.getBeanDefinitionNames()).sorted();
+        return Flux.fromStream(beanStream);
     }
 }
