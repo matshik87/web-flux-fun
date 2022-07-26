@@ -29,7 +29,7 @@ public class ReactiveThymeleafWebConfig implements ApplicationContextAware, WebF
     ITemplateResolver thymeleafTemplateResolver() {
         var resolver = new SpringResourceTemplateResolver();
         resolver.setApplicationContext(context);
-        resolver.setPrefix("classpath:templates:/");
+        resolver.setPrefix("classpath:templates/");
         resolver.setSuffix(".html");
         resolver.setCacheable(false);
         resolver.setCheckExistence(false);
