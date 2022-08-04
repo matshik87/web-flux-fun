@@ -39,8 +39,7 @@
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${slf4j.version}</version>
-            </dependency>
-            <!--<dependency>
+            </dependency><!--<dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
                 <version>${jackson.version}</version>
@@ -65,16 +64,26 @@
                 <artifactId>jackson-module-parameter-names</artifactId>
                 <version>${jackson.version}</version>
             </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>org.mongodb</groupId>-->
-<!--                <artifactId>mongodb-driver</artifactId>-->
-<!--                <version>${mongodb.driver.version}</version>-->
-<!--            </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>org.mongodb</groupId>-->
-<!--                <artifactId>mongodb-driver-reactivestreams</artifactId>-->
-<!--                <version>${mongodb.reactive-driver.version}</version>-->
-<!--            </dependency>-->
+
+            <!--            <dependency>-->
+
+            <!--                <groupId>org.mongodb</groupId>-->
+
+            <!--                <artifactId>mongodb-driver</artifactId>-->
+
+            <!--                <version>${mongodb.driver.version}</version>-->
+
+            <!--            </dependency>-->
+
+            <!--            <dependency>-->
+
+            <!--                <groupId>org.mongodb</groupId>-->
+
+            <!--                <artifactId>mongodb-driver-reactivestreams</artifactId>-->
+
+            <!--                <version>${mongodb.reactive-driver.version}</version>-->
+
+            <!--            </dependency>-->
         </dependencies>
     </dependencyManagement>
     <build>
@@ -129,5 +138,6 @@
         <module>try1</module>
         <module>try2</module>
         <module>try3</module>
+        <module>friedly02</module>
     </modules>
 </project>
