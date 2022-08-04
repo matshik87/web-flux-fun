@@ -26,7 +26,9 @@ public class CustomerController {
     @GetMapping("/{id}")
     Mono<ResponseEntity<Customer>> getById(@PathVariable String id) {
         log.info("Obtaining a customer by id: {}", id);
-        return service.findById(id).flatMap(customer -> Mono.just(ResponseEntity.ok(customer)));
+        return service.findById(id)
+                .flatMap(customer -> Mono.just(ResponseEntity.ok(customer)))
+                .switchIfEmpty(Mono.just(ResponseEntity.notFound().build()));
     }
 
     @GetMapping
