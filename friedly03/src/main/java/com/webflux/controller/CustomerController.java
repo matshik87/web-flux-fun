@@ -13,8 +13,8 @@ import reactor.core.publisher.Mono;
 import java.util.Objects;
 
 @Slf4j
-@RestController
-@RequestMapping(value = "/customers", consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
+//@RestController
+//@RequestMapping(value = "/customers", consumes = {MediaType.APPLICATION_JSON_VALUE}, produces = {MediaType.APPLICATION_JSON_VALUE})
 public class CustomerController {
     private final CustomerService service;
 
@@ -23,7 +23,7 @@ public class CustomerController {
         this.service = service;
     }
 
-    @GetMapping("/{id}")
+//    @GetMapping("/{id}")
     Mono<ResponseEntity<Customer>> getById(@PathVariable String id) {
         log.info("Obtaining a customer by id: {}", id);
         return service.findById(id)
@@ -31,19 +31,19 @@ public class CustomerController {
                 .switchIfEmpty(Mono.just(ResponseEntity.notFound().build()));
     }
 
-    @GetMapping
+//    @GetMapping
     Flux<Customer> retrieveAll() {
         log.info("Retrieve all users");
         return service.findAll();
     }
 
-    @PostMapping
+//    @PostMapping
     Mono<ResponseEntity<Customer>> createCustomer(@RequestBody Customer customer) {
         log.info("Creating a customer: {}", customer);
         return service.create(customer).map(ResponseEntity::ok);
     }
 
-    @PutMapping("/{id}")
+//    @PutMapping("/{id}")
     Mono<ResponseEntity<Customer>> createCustomer(@PathVariable String id, @RequestBody Customer customer) {
         log.info("Updating a customer identified by id: {}", id);
         return service.findById(id)
@@ -53,7 +53,7 @@ public class CustomerController {
                 .switchIfEmpty(Mono.just(ResponseEntity.notFound().build()));
     }
 
-    @DeleteMapping("/{id}")
+//    @DeleteMapping("/{id}")
     Mono<Void> removeById(@PathVariable String id) {
         log.info("Deleting a customer by id: {}", id);
         return service.remove(id);
