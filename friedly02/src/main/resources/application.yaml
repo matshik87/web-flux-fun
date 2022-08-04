@@ -3,7 +3,7 @@ spring:
     name: friendly-part02
   data:
     mongodb:
-      uri: mongodb://27017/authdb
+      uri: mongodb://localhost:27017/authdb
 
 server:
   port: 8080
