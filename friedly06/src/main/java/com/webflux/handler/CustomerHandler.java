@@ -1,6 +1,7 @@
 package com.webflux.handler;
 
 import com.webflux.model.Customer;
+import com.webflux.model.validator.CustomerValidator;
 import com.webflux.service.customer.CustomerService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,10 +17,12 @@ public class CustomerHandler {
     private static final MediaType CONTENT_TYPE = MediaType.APPLICATION_JSON;
     private static final String ID_NAME = "id";
     private final CustomerService service;
+    private final CustomerValidator validator;
 
     @Autowired
-    public CustomerHandler(CustomerService service) {
+    public CustomerHandler(CustomerService service, CustomerValidator validator) {
         this.service = service;
+        this.validator = validator;
     }
 
     public Mono<ServerResponse> getById(ServerRequest request) {
@@ -37,12 +40,14 @@ public class CustomerHandler {
 
     public Mono<ServerResponse> createCustomer(ServerRequest request) {
         return request.bodyToMono(Customer.class)
+                .flatMap(validator::validate)
                 .map(customer -> {
                     log.info("Creating a customer: {}", customer);
                     return customer;
                 })
                 .flatMap(service::create)
-                .flatMap(customer -> ServerResponse.ok().contentType(CONTENT_TYPE).bodyValue(customer));
+                .flatMap(customer -> ServerResponse.ok().contentType(CONTENT_TYPE).bodyValue(customer))
+                .onErrorResume(err -> ServerResponse.badRequest().bodyValue(err.toString()));
     }
 
     public Mono<ServerResponse> updateCustomer(ServerRequest request) {
@@ -51,8 +56,11 @@ public class CustomerHandler {
         return service.findById(id)
                 .zipWith(request.bodyToMono(Customer.class))
                 .filter(tuple -> tuple.getT1().getCustomerId().equals(tuple.getT2().getCustomerId()))
-                .flatMap(tuple -> service.update(tuple.getT2()))
+                .flatMap(tuple -> Mono.just(tuple.getT2()))
+                .flatMap(validator::validate)
+                .flatMap(service::update)
                 .flatMap(customer -> ServerResponse.ok().contentType(CONTENT_TYPE).bodyValue(customer))
+                .onErrorResume(err -> ServerResponse.badRequest().bodyValue(err.toString()))
                 .switchIfEmpty(ServerResponse.notFound().build());
     }
 

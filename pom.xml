@@ -28,6 +28,7 @@
         <mongodb.driver.version>3.12.8</mongodb.driver.version>
         <mongodb.reactive-driver.version>4.2.1</mongodb.reactive-driver.version>
         <javax.validation.version>2.0.1.Final</javax.validation.version>
+        <yavi.version>0.11.3</yavi.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -45,6 +46,11 @@
                 <groupId>javax.validation</groupId>
                 <artifactId>validation-api</artifactId>
                 <version>${javax.validation.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>am.ik.yavi</groupId>
+                <artifactId>yavi</artifactId>
+                <version>${yavi.version}</version>
             </dependency>
             <!--<dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
