@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: friendly-part02
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/authdb
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+
+logging:
+  level:
+    org:
+      reflux: DEBUG
