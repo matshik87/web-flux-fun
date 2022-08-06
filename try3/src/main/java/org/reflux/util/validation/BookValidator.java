@@ -27,7 +27,7 @@ SOFTWARE.
 */
 package org.reflux.util.validation;
 
-import com.apress.prospringmvc.bookstore.document.Book;
+import org.reflux.bookstore.document.Book;
 import org.springframework.validation.Errors;
 import org.springframework.validation.ValidationUtils;
 import org.springframework.validation.Validator;
@@ -37,16 +37,16 @@ import org.springframework.validation.Validator;
  */
 public class BookValidator implements Validator {
 
-	@Override
-	public boolean supports(Class<?> clazz) {
-		return (Book.class).isAssignableFrom(clazz);
-	}
+    @Override
+    public boolean supports(Class<?> clazz) {
+        return (Book.class).isAssignableFrom(clazz);
+    }
 
-	@Override
-	public void validate(Object target, Errors errors) {
-		ValidationUtils.rejectIfEmpty(errors, "title", "required", new Object[] { "Title" });
-		ValidationUtils.rejectIfEmpty(errors, "author", "required", new Object[] { "Author" });
-		ValidationUtils.rejectIfEmpty(errors, "isbn", "required", new Object[] { "Isbn" });
-		ValidationUtils.rejectIfEmpty(errors, "category", "required", new Object[] { "Category" });
-	}
+    @Override
+    public void validate(Object target, Errors errors) {
+        ValidationUtils.rejectIfEmpty(errors, "title", "required", new Object[]{"Title"});
+        ValidationUtils.rejectIfEmpty(errors, "author", "required", new Object[]{"Author"});
+        ValidationUtils.rejectIfEmpty(errors, "isbn", "required", new Object[]{"Isbn"});
+        ValidationUtils.rejectIfEmpty(errors, "category", "required", new Object[]{"Category"});
+    }
 }

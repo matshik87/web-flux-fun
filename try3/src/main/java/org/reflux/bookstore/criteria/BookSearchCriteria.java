@@ -12,6 +12,11 @@ public class BookSearchCriteria {
     public BookSearchCriteria() {
     }
 
+    public BookSearchCriteria(String title, String category) {
+        this.title = title;
+        this.category = category;
+    }
+
     private String title;
     private String category;
 
