@@ -1,7 +1,7 @@
 package com.webflux.config;
 
 import com.webflux.handler.customer.CustomerHandler;
-import com.webflux.handler.customer.user.UserHandler;
+import com.webflux.handler.user.UserHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

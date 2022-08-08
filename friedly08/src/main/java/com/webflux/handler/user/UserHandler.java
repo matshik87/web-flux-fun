@@ -1,4 +1,4 @@
-package com.webflux.handler.customer.user;
+package com.webflux.handler.user;
 
 import com.webflux.model.dto.SignUpRequest;
 import com.webflux.service.user.LoginDeniedException;
