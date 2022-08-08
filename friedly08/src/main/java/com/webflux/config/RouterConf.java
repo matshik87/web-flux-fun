@@ -18,7 +18,8 @@ public class RouterConf {
 
     private static final String CUSTOMERS_ROOT = "/customers";
     public static final String CUSTOMERS_ID_ROOT = "/customers/{id}";
-    private static final String OATH_SIGNUP_ROOT = "/auth/signup";
+    private static final String AUTH_SIGNUP_ROOT = "/auth/signup";
+    private static final String AUTH_LOGIN_ROOT = "/auth/login";
 
     @Bean
     RouterFunction<ServerResponse> customerEndpoint(CustomerHandler customerHandler, UserHandler userHandler) {
@@ -27,7 +28,8 @@ public class RouterConf {
                 .andRoute(DELETE(CUSTOMERS_ID_ROOT).and(accept(MediaType.APPLICATION_JSON)), customerHandler::removeById)
                 .andRoute(GET(CUSTOMERS_ROOT).and(accept(MediaType.APPLICATION_JSON)), customerHandler::retrieveAll)
                 .andRoute(GET(CUSTOMERS_ID_ROOT).and(accept(MediaType.APPLICATION_JSON)), customerHandler::getById)
-                .andRoute(POST(OATH_SIGNUP_ROOT).and(accept(MediaType.APPLICATION_JSON)), userHandler::signUp)
+                .andRoute(POST(AUTH_SIGNUP_ROOT).and(accept(MediaType.APPLICATION_JSON)), userHandler::signUp)
+                .andRoute(POST(AUTH_LOGIN_ROOT).and(accept(MediaType.APPLICATION_JSON)), userHandler::login)
                 .filter((request, next) -> {
                     log.debug("Before invoking - Path: [{}], variables: [{}], query params: [{}], method: [{}]",
                             request.path(), request.pathVariables(), request.queryParams(), request.methodName());

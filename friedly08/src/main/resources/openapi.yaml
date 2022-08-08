@@ -3,7 +3,7 @@ info:
   title: Friendly WebFlux
   description: |-
     Friedly webflux chapter2
-  version: 1.1.0
+  version: 1.2.0
 tags:
   - name: customer
     description: Everything about your Customer
@@ -167,6 +167,31 @@ paths:
                 $ref: "#/components/schemas/SignUpResponse"
         '400':
           description: Bad Request
+  /auth/login:
+    post:
+      tags:
+        - auth
+      summary: Login a user
+      description: Endpoint used for logging users
+      operationId: loginUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignUpRequest'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignUpResponse"
+        '400':
+          description: Bad Request
+        '404':
+          description: Not Found
+        '500':
+          description: Server error
 
 components:
   schemas:

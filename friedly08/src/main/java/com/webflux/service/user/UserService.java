@@ -6,4 +6,6 @@ import reactor.core.publisher.Mono;
 
 public interface UserService {
     Mono<SignUpResponse> signUp(SignUpRequest request);
+
+    Mono<SignUpResponse> login(SignUpRequest request);
 }
