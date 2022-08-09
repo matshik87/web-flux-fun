@@ -1,0 +1,254 @@
+openapi: 3.0.3
+info:
+  title: Friendly WebFlux
+  description: |-
+    Friedly webflux chapter2
+  version: 1.2.0
+tags:
+  - name: customer
+    description: Everything about your Customer
+  - name: auth
+    description: Authorizantion
+paths:
+  /customers:
+    get:
+      tags:
+        - customer
+      summary: Retrieve all customers
+      description: Retrieve all customers
+      operationId: retrieveAllCustomers
+      parameters:
+        - in: header
+          name: Content-Type
+          required: true
+          example: application/json
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Customer not found
+    post:
+      tags:
+        - customer
+      summary: Create a customer
+      description: Creates a new customer
+      operationId: createCustomer
+      parameters:
+        - in: header
+          name: Content-Type
+          required: true
+          example: application/json
+      requestBody:
+        description: Create a new customer
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Sth failed
+  /customers/{id}:
+    get:
+      tags:
+        - customer
+      summary: Obtains customer by id
+      description: Obtain customer by id
+      operationId: retrieveCustomerById
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: header
+          name: Content-Type
+          required: true
+          example: application/json
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Customer not found
+    put:
+      tags:
+        - customer
+      summary: Update an existing customer
+      description: Updates a new customer identified by id
+      operationId: updateCustomer
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: header
+          name: Content-Type
+          required: true
+          example: application/json
+      requestBody:
+        description: Updates a new pet in the store
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          description: Sth failed
+    delete:
+      tags:
+        - customer
+      summary: Delete an existing customer
+      description: Delete a new customer identified by id
+      operationId: deleteCustomer
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: header
+          name: Content-Type
+          required: true
+          example: application/json
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Sth failed
+  /auth/signup:
+    post:
+      tags:
+        - auth
+      summary: Signs up a new user
+      description: Endpoint used for registering new users
+      operationId: signUpUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignUpRequest'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignUpResponse"
+        '400':
+          description: Bad Request
+  /auth/login:
+    post:
+      tags:
+        - auth
+      summary: Login a user
+      description: Endpoint used for logging users
+      operationId: loginUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignUpRequest'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignUpResponse"
+        '400':
+          description: Bad Request
+        '404':
+          description: Not Found
+        '500':
+          description: Server error
+
+components:
+  schemas:
+    Customer:
+      type: object
+      properties:
+        customerId:
+          type: string
+          format: uuid
+          example: a92a1036-9df7-436d-9313-c6cc267fe35d
+        companyName:
+          type: string
+          example: XYZ International
+        companyEmail:
+          type: string
+          format: email
+          example: username@xyz.com
+        taxId:
+          type: string
+          example: 12345
+        billingAddress:
+          $ref: '#/components/schemas/Address'
+        shippingAddress:
+          $ref: '#/components/schemas/Address'
+    Address:
+      type: object
+      properties:
+        addressLine:
+          type: string
+          example: 437 Lytton
+        postalCode:
+          type: string
+          example: 00-000
+        city:
+          type: string
+          example: Klewki
+    SignUpRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          example: my_fancyemail@sth.com
+        password:
+          type: string
+          format: password
+          example: top-secret
+    SignUpResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+          example: 672c325b-561d-4b62-bfa7-7ddfb4135215
+        token:
+          type: string
+          example: dfsdfsdfssdfsfdfsf
+        secret:
+          type: string
+          example: fdfsdfsfdfsfsfsó
