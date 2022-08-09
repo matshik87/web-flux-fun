@@ -30,7 +30,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public Mono<SignupResponse> signup(SignupRequest request) {
-        String email = request.getEmail();
+        String email = request.getEmail().trim();
         String password = request.getPassword();
         String salt = BCrypt.gensalt();
         String hash = BCrypt.hashpw(password, salt);
