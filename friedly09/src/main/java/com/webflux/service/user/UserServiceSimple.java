@@ -1,12 +1,13 @@
 package com.webflux.service.user;
 
 import com.webflux.model.User;
-import com.webflux.model.dto.SignUpRequest;
-import com.webflux.model.dto.SignUpResponse;
+import com.webflux.model.dto.SignupRequest;
+import com.webflux.model.dto.SignupResponse;
 import com.webflux.repository.UserRepository;
 import com.webflux.service.token.TokenManager;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
@@ -24,7 +25,7 @@ public class UserServiceSimple implements UserService {
     }
 
     @Override
-    public Mono<SignUpResponse> signUp(SignUpRequest request) {
+    public Mono<SignupResponse> signUp(SignupRequest request) {
         String email = request.getEmail().trim();
         String password = request.getPassword();
         String salt = BCrypt.gensalt();
@@ -35,19 +36,19 @@ public class UserServiceSimple implements UserService {
     }
 
     @Override
-    public Mono<SignUpResponse> login(SignUpRequest request) {
-        Function<User, Mono<SignUpResponse>> validateLoginOperation = document -> loginAttempt(document, request.getPassword());
+    public Mono<SignupResponse> login(SignupRequest request) {
+        Function<User, Mono<SignupResponse>> validateLoginOperation = document -> loginAttempt(document, request.getPassword());
         return repository.findByEmail(request.getEmail())
                 .flatMap(validateLoginOperation);
     }
 
-    private Mono<SignUpResponse> registerNewUser(String email, String password, User result) {
+    private Mono<SignupResponse> registerNewUser(String email, String password, User result) {
         if (StringUtils.isBlank(result.getUserId())) {
             log.info("Registering new user identified by email: {}", email);
             return repository.save(result).flatMap(newDoc -> {
                 String userId = newDoc.getUserId();
                 String token = tokenManager.issueToken(userId);
-                return Mono.just(SignUpResponse.builder()
+                return Mono.just(SignupResponse.builder()
                         .userId(userId).token(token).secret(password).build());
             });
         } else {
@@ -56,15 +57,15 @@ public class UserServiceSimple implements UserService {
         }
     }
 
-    private Mono<SignUpResponse> loginAttempt(User user, String password) {
-        String salt = BCrypt.gensalt();
+    private Mono<SignupResponse> loginAttempt(User user, String password) {
+        String salt = user.getSalt();
         String hash = BCrypt.hashpw(password, salt);
         if (!salt.equals(user.getSalt()) || !hash.equals(user.getHash())) {
             return Mono.error(new LoginDeniedException());
         } else {
             String userId = user.getUserId();
             String token = tokenManager.issueToken(userId);
-            return Mono.just(SignUpResponse.builder().userId(userId).secret(password).token(token).build());
+            return Mono.just(SignupResponse.builder().userId(userId).secret(password).token(token).build());
         }
     }
 }

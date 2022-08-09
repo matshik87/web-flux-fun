@@ -29,6 +29,9 @@
         <mongodb.reactive-driver.version>4.2.1</mongodb.reactive-driver.version>
         <javax.validation.version>2.0.1.Final</javax.validation.version>
         <yavi.version>0.11.3</yavi.version>
+        <nimbus.version>9.22</nimbus.version>
+        <totp.version>1.7</totp.version>
+        <bcrypt.version>0.4</bcrypt.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -51,6 +54,21 @@
                 <groupId>am.ik.yavi</groupId>
                 <artifactId>yavi</artifactId>
                 <version>${yavi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.nimbusds</groupId>
+                <artifactId>nimbus-jose-jwt</artifactId>
+                <version>${nimbus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.samstevens.totp</groupId>
+                <artifactId>totp</artifactId>
+                <version>${totp.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mindrot</groupId>
+                <artifactId>jbcrypt</artifactId>
+                <version>${bcrypt.version}</version>
             </dependency>
             <!--<dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
@@ -77,16 +95,6 @@
                 <artifactId>jackson-module-parameter-names</artifactId>
                 <version>${jackson.version}</version>
             </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>org.mongodb</groupId>-->
-<!--                <artifactId>mongodb-driver</artifactId>-->
-<!--                <version>${mongodb.driver.version}</version>-->
-<!--            </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>org.mongodb</groupId>-->
-<!--                <artifactId>mongodb-driver-reactivestreams</artifactId>-->
-<!--                <version>${mongodb.reactive-driver.version}</version>-->
-<!--            </dependency>-->
         </dependencies>
     </dependencyManagement>
     <build>

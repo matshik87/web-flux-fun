@@ -3,21 +3,23 @@ package com.webflux.model.dto;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
-import lombok.Getter;
 import lombok.Value;
 
 @Value
-public class SignUpRequest {
+@Builder
+public class LoginRequest {
     String email;
     String password;
+    String code;
 
-    @Builder
     @JsonCreator
-    public SignUpRequest(
+    public LoginRequest(
             @JsonProperty("email") String email,
-            @JsonProperty("password") String password
+            @JsonProperty("password") String password,
+            @JsonProperty("code") String code
     ) {
         this.email = email;
         this.password = password;
+        this.code = code;
     }
 }

@@ -1,11 +1,11 @@
 package com.webflux.service.user;
 
-import com.webflux.model.dto.SignUpRequest;
-import com.webflux.model.dto.SignUpResponse;
+import com.webflux.model.dto.SignupRequest;
+import com.webflux.model.dto.SignupResponse;
 import reactor.core.publisher.Mono;
 
 public interface UserService {
-    Mono<SignUpResponse> signUp(SignUpRequest request);
+    Mono<SignupResponse> signUp(SignupRequest request);
 
-    Mono<SignUpResponse> login(SignUpRequest request);
+    Mono<SignupResponse> login(SignupRequest request);
 }

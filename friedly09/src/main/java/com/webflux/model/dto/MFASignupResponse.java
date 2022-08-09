@@ -6,20 +6,17 @@ import lombok.Builder;
 import lombok.Value;
 
 @Value
-public class SignUpResponse {
+@Builder
+public class MFASignupResponse {
     String userId;
-    String token;
-    String secret;
+    String secretKey;
 
-    @Builder
     @JsonCreator
-    public SignUpResponse(
+    public MFASignupResponse(
             @JsonProperty("userId") String userId,
-            @JsonProperty("token") String token,
-            @JsonProperty("secret") String secret
+            @JsonProperty("secretKey") String secretKey
     ) {
         this.userId = userId;
-        this.token = token;
-        this.secret = secret;
+        this.secretKey = secretKey;
     }
 }
