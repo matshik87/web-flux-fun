@@ -2,6 +2,7 @@ package com.webflux.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Builder;
 import lombok.Value;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -16,6 +17,7 @@ public class MFAUser {
     String salt;
     String secretKey;
 
+    @Builder
     @JsonCreator
     public MFAUser(
             @JsonProperty("userId") String userId,

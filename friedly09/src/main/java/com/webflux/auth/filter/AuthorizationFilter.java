@@ -20,11 +20,11 @@ public class AuthorizationFilter implements HandlerFilterFunction<ServerResponse
 
     @Override
     public Mono<ServerResponse> filter(ServerRequest request, HandlerFunction<ServerResponse> handlerFunction) {
-        List<String> headers = request.headers().header("Authorization");
         String path = request.path();
-        if (path.endsWith("/auth/signup")) {
+        if (path.endsWith("/auth/signup") || path.endsWith("/auth/login")) {
             return handlerFunction.handle(request);
         }
+        List<String> headers = request.headers().header("Authorization");
         if (headers.isEmpty()) return ServerResponse.status(403).build();
         String token = headers.get(0);
         return authService.parseToken(token)

@@ -178,14 +178,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SignUpRequest'
+              $ref: '#/components/schemas/LoginRequest'
       responses:
         '200':
           description: Successful response
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/SignUpResponse"
+                $ref: "#/components/schemas/LoginResponse"
         '400':
           description: Bad Request
         '404':
@@ -246,9 +246,30 @@ components:
           type: string
           format: uuid
           example: 672c325b-561d-4b62-bfa7-7ddfb4135215
+        secretKey:
+          type: string
+          example: fdfsdfsfdfsfsfs
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          example: test@email.com
+        password:
+          type: string
+          format: password
+          example: dfsdfsdfssdfsfdfsf
+        code:
+          type: string
+          example: fdfsdfsfdfsfsfs
+    LoginResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+          example: 672c325b-561d-4b62-bfa7-7ddfb4135215
         token:
           type: string
           example: dfsdfsdfssdfsfdfsf
-        secret:
-          type: string
-          example: fdfsdfsfdfsfsfsó

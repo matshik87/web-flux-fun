@@ -32,8 +32,8 @@ public class RouterConf {
                 .andRoute(DELETE(CUSTOMERS_ID_ROOT).and(accept(MediaType.APPLICATION_JSON)), customerHandler::removeById)
                 .andRoute(GET(CUSTOMERS_ROOT).and(accept(MediaType.APPLICATION_JSON)), customerHandler::retrieveAll)
                 .andRoute(GET(CUSTOMERS_ID_ROOT).and(accept(MediaType.APPLICATION_JSON)), customerHandler::getById)
-                .andRoute(POST(AUTH_SIGNUP_ROOT).and(accept(MediaType.APPLICATION_JSON)), authorizationHandler::signUp)
-                .andRoute(POST(AUTH_LOGIN_ROOT).and(accept(MediaType.APPLICATION_JSON)), authorizationHandler::login)
+                .andRoute(POST(AUTH_SIGNUP_ROOT).and(accept(MediaType.APPLICATION_JSON)), authorizationHandler::mfaSignUp)
+                .andRoute(POST(AUTH_LOGIN_ROOT).and(accept(MediaType.APPLICATION_JSON)), authorizationHandler::mfaLogin)
                 .andRoute(GET("/hello").and(accept(MediaType.APPLICATION_JSON)), userHandler::sayHi)
                 .filter(authorizationFilter)
                 .filter((request, next) -> {
