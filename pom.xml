@@ -32,6 +32,7 @@
         <nimbus.version>9.22</nimbus.version>
         <totp.version>1.7</totp.version>
         <bcrypt.version>0.4</bcrypt.version>
+        <project.reactive.version>3.4.22</project.reactive.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -69,6 +70,17 @@
                 <groupId>org.mindrot</groupId>
                 <artifactId>jbcrypt</artifactId>
                 <version>${bcrypt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.projectreactor</groupId>
+                <artifactId>reactor-core</artifactId>
+                <version>${project.reactive.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.projectreactor</groupId>
+                <artifactId>reactor-test</artifactId>
+                <version>${project.reactive.version}</version>
+                <scope>test</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -131,5 +143,6 @@
         <module>friedly08</module>
         <module>friedly09</module>
         <module>friedly10</module>
+        <module>reactivity</module>
     </modules>
 </project>
