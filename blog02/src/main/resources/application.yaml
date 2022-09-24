@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: blog02
+  freemarker:
+    templateLoaderPath: classpath:/templates
+    suffix: .ftl
+  data:
+    elasticsearch:
+      clusterNodes: localhost:9300
+
+logging:
+  level:
+    org:
+      reflux: INFO
